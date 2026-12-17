@@ -4,12 +4,59 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Library</title>
+    <title>Library</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
     <div id="main">
+        <div class="cards-container">
+            <!-- Cards dynamically injected here -->
+            <!-- <div class="card">
+                <h3 class="title">title</h3>
+                <h5 class="author">author</h5>
+                <p class="pages">454 pages</p>
+                <p class="read-status">read</p>
+
+                <div class="button-group">
+                    <button type="button" class="remove-card">Remove</button>
+                    <button type="button" class="toggle-read">Mark as Unread</button>
+                </div>
+            </div> -->
+        </div>
+
+        <div class="form-container">
+            <form class="create-card-form">
+                <div class="form-heading">
+                    <h3>Create New Book</h3>
+                </div>
+
+                <div class="form-group">
+                    <label for="book-title">Book Title</label>
+                    <input type="text" id="book-title" name="title" placeholder="Enter book title" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="book-author">Author</label>
+                    <input type="text" id="book-author" name="author" placeholder="Enter author's name" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="book-pages">Number of Pages</label>
+                    <input type="number" id="book-pages" name="pages" placeholder="e.g. 350" min="1" required />
+                </div>
+
+                <div class="form-group">
+                    <input type="checkbox" id="book-read" name="isRead" />
+                    <label for="book-read">I've read this book</label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-card">Cancel</button>
+                    <button type="submit" class="submit-card">Create Book</button>
+                </div>
+            </form>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>

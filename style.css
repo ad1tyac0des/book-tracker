@@ -16,5 +16,135 @@ body {
     height: 100%;
     padding: 1.5rem;
     background: black;
-    color: #ffffff;
+    color: #fffef9;
+}
+
+.cards-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    gap: 2rem;
+}
+
+.card {
+    background-color: rgb(98, 242, 117);
+    width: fit-content;
+    height: fit-content;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.title {
+    padding: 0.2rem 0;
+}
+
+.create-card {
+    background: none;
+    border: 2px dotted white;
+    cursor: pointer;
+    outline: none;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button-group {
+    display: flex;
+    gap: .7rem;
+    margin-top: 1rem;
+}
+
+.button-group button {
+    /* border: 1px solid black; */
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background: white;
+    padding: .2rem .5rem;
+    transition: all .3s;
+}
+
+.button-group .toggle-read:hover {
+    color: white;
+    background: rgb(135, 42, 169);
+}
+
+.button-group .remove-card:hover {
+    color: white;
+    background: rgb(190, 89, 68);
+}
+
+.form-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.2);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+}
+
+.create-card-form {
+    border: 2px solid white;
+    width: fit-content;
+    height: fit-content;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.52rem;
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: rgb(255, 255, 255);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.7rem;
+}
+
+label {
+    margin-right: 0.4rem;
+}
+
+input {
+    border: none;
+    outline: none;
+    height: 1.5rem;
+    font-size: 1rem;
+    padding: 0 0.25rem;
+}
+
+input[type="checkbox"] {
+    height: 1rem;
+    width: 1rem;
+}
+
+.form-actions button {
+    background-color: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.3rem 0.7rem;
+    transition:
+        background-color 0.2s ease-in-out,
+        color 0.2s ease-in-out;
+}
+
+.submit-card:hover {
+    background: rgb(66, 162, 66);
+    color: #fff;
+}
+
+.cancel-card:hover {
+    background: rgb(181, 65, 65);
+    color: #fff;
 }
