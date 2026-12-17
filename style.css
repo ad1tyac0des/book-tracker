@@ -19,11 +19,18 @@ body {
     color: #fffef9;
 }
 
-.cards-container {
-    width: 100%;
-    height: 100%;
+.library-content {
     display: flex;
+    flex-wrap: wrap;
     gap: 2rem;
+    border: 2px solid blue;
+}
+
+.cards-container {
+    display: contents;
+    /* flex-wrap: wrap;
+    gap: 2rem; */
+    border: 2px solid red;
 }
 
 .card {
@@ -47,9 +54,6 @@ body {
     outline: none;
     width: 200px;
     height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .button-group {
