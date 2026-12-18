@@ -34,8 +34,8 @@ export function renderBooks(books) {
                 <p class="read-status">${book.isRead ? "read" : "not read yet"}</p>
 
                 <div class="button-group">
-                    <button type="button" class="remove-card">${removeIcon}</button>
-                    <button type="button" class="toggle-read">
+                    <button type="button" class="remove-card" title="Remove book">${removeIcon}</button>
+                    <button type="button" class="toggle-read" title="${book.isRead ? "Mark as unread" : "Mark as read"}">
                         ${book.isRead ? markAsUnreadIcon : markAsReadIcon}
                     </button>
                 </div>
