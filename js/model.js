@@ -15,6 +15,10 @@ Book.prototype.toggleReadStatus = function () {
     this.isRead = !this.isRead;
 }
 
+export function findBook(id) {
+    return library.find((book) => book.id === id);
+}
+
 export function addBook({ title, author, pages, isRead }) {
     const book = new Book(title, author, pages, isRead);
     library.push(book);
@@ -23,8 +27,4 @@ export function addBook({ title, author, pages, isRead }) {
 export function removeBook(id) {
     const index = library.findIndex((book) => book.id === id);
     if (index !== -1) library.splice(index, 1);
-}
-
-export function findBook(id) {
-    return library.find((book) => book.id === id);
 }

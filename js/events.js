@@ -1,4 +1,4 @@
-import { addBook, library } from "./model.js";
+import { library, addBook, removeBook, findBook } from "./model.js";
 import { renderBooks } from "./render.js";
 
 function buildBookFromForm(form) {
@@ -12,15 +12,13 @@ function buildBookFromForm(form) {
     };
 }
 
-function createBook() {
+function setupCreateBook() {
     const form = document.querySelector(".create-card-form");
 
     form.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        const book = buildBookFromForm(form);
-
-        addBook(book);
+        addBook(buildBookFromForm(form));
         form.reset();
         hideFormDialog();
         renderBooks(library);    
@@ -55,8 +53,36 @@ function setupHideDialog() {
     });
 }
 
+function handleRemoveClick(id) {
+    removeBook(id);
+    renderBooks(library);
+}
+
+function handleToggleReadClick(id) {
+    findBook(id)?.toggleReadStatus();
+    renderBooks(library);
+}
+
+// created this separate setup fn to leverage event delegation
+function setupCardActions() {
+    const container = document.querySelector(".cards-container");
+
+    container.addEventListener("click", (e) => {
+        const card = e.target.closest(".card");
+        if (!card) return;
+
+        const id = card.dataset.id;
+        if (e.target.closest(".remove-card")) {
+            handleRemoveClick(id);
+        } else if (e.target.closest(".toggle-read")) {
+            handleToggleReadClick(id);
+        }
+    });
+}
+
 export function initEvents() {
-    createBook();
+    setupCreateBook();
     setupShowDialog();
     setupHideDialog();
+    setupCardActions();
 }
