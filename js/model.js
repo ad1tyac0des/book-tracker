@@ -21,7 +21,8 @@ export function addBook({ title, author, pages, isRead }) {
 }
 
 export function removeBook(id) {
-    library = library.filter((book) => book.id !== id);
+    const index = library.findIndex((book) => book.id === id);
+    if (index !== -1) library.splice(index, 1);
 }
 
 export function findBook(id) {
