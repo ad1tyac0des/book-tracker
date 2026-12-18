@@ -28,9 +28,6 @@ body {
 
 .cards-container {
     display: contents;
-    /* flex-wrap: wrap;
-    gap: 2rem; */
-    border: 2px solid red;
 }
 
 .card {
