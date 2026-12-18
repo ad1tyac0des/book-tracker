@@ -1,7 +1,5 @@
-import { library } from "./model.js";
-
-export function renderBooks() {
-    const cards = library.map((book) => {
+export function renderBooks(books) {
+    const cards = books.map((book) => {
         return `<div class="card">
                     <h3 class="title">${book.title}</h3>
                     <h5 class="author">${book.author}</h5>

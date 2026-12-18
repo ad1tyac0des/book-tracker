@@ -1,4 +1,4 @@
-import { addBook } from "./model.js";
+import { addBook, library } from "./model.js";
 import { renderBooks } from "./render.js";
 
 function buildBookFromForm(form) {
@@ -23,7 +23,7 @@ function createBook() {
         addBook(book);
         form.reset();
         hideFormDialog();
-        renderBooks();
+        renderBooks(library);    
     });
 }
 
