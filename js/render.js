@@ -24,35 +24,42 @@ const markAsUnreadIcon = `
     </svg>
 `;
 
+function createCard(book) {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.dataset.id = book.id;
+
+    card.innerHTML = `
+        <h3 class="title"></h3>
+        <h5 class="author"></h5>
+        <p class="pages"></p>
+        <p class="read-status"></p>
+
+        <div class="button-group">
+            <button type="button" class="remove-card" title="Remove book" aria-label="Remove book">
+                ${removeIcon}
+            </button>
+            <button type="button" class="toggle-read" title="${book.isRead ? "Mark as unread" : "Mark as read"}" aria-label="${book.isRead ? "Mark as unread" : "Mark as read"}">
+                ${book.isRead ? markAsUnreadIcon : markAsReadIcon}
+            </button>
+        </div>
+    `;
+
+    // rendering book data with .textContent to prevent XSS
+    card.querySelector(".title").textContent = book.title;
+    card.querySelector(".author").textContent = book.author;
+    card.querySelector(".pages").textContent = `${book.pages} pages`;
+    card.querySelector(".read-status").textContent = book.isRead
+        ? "read"
+        : "not read yet";
+
+    return card;
+}
+
 export function renderBooks(books) {
     const container = document.querySelector(".cards-container");
     container.replaceChildren();
 
-    books.forEach((book) => {
-        const card = document.createElement("div");
-        card.classList.add("card");
-        card.dataset.id = book.id;
-
-        card.innerHTML = `
-            <h3 class="title"></h3>
-            <h5 class="author"></h5>
-            <p class="pages"></p>
-            <p class="read-status"></p>
-
-            <div class="button-group">
-                <button type="button" class="remove-card" title="Remove book" aria-label="Remove book">
-                    ${removeIcon}
-                </button>
-                <button type="button" class="toggle-read" title="${book.isRead ? "Mark as unread" : "Mark as read"}" aria-label="${book.isRead ? "Mark as unread" : "Mark as read"}">
-                    ${book.isRead ? markAsUnreadIcon : markAsReadIcon}
-                </button>
-            </div>
-        `;
-        card.querySelector(".title").textContent = book.title;
-        card.querySelector(".author").textContent = book.author;
-        card.querySelector(".pages").textContent = `${book.pages} pages`;
-        card.querySelector(".read-status").textContent = book.isRead ? "read" : "not read yet";
-
-        container.appendChild(card);
-    });
+    const cards = books.map((book) => createCard(book));
+    container.append(...cards);
 }
